@@ -1,0 +1,15 @@
+一、计算加速度
+  // 在本例中，alpha 由 t / (t + dT)计算得来，
+  // 其中 t 是低通滤波器的时间常数，dT 是事件报送频率
+
+  final float alpha = 0.8;
+
+  // 用低通滤波器分离出重力加速度
+  gravity[0]  = alpha * gravity[0] + (1 - alpha) * event.values[0];
+  gravity[1]  = alpha * gravity[1] + (1 - alpha) * event.values[1];
+  gravity[2]  = alpha * gravity[2] + (1 - alpha) * event.values[2];
+
+  // 用高通滤波器剔除重力干扰
+  linear_acceleration[0] = event.values[0] - gravity[0];
+  linear_acceleration[1] = event.values[1] - gravity[1];
+  linear_acceleration[2] = event.values[2] - gravity[2];
